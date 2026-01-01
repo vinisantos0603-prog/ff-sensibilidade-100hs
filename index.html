@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>FF Sensibilidade 100HS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+  background:#0b0b0b;
+  color:#fff;
+  font-family:Arial, sans-serif;
+  text-align:center;
+  padding:20px;
+}
+.card{
+  max-width:420px;
+  margin:auto;
+  background:#151515;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 0 20px #ff000040;
+}
+h1{color:#ff2b2b;}
+select,button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border-radius:10px;
+  border:none;
+  font-size:16px;
+}
+button{
+  background:#ff2b2b;
+  color:#fff;
+  font-weight:bold;
+}
+.result{
+  margin-top:20px;
+  background:#0f0f0f;
+  padding:15px;
+  border-radius:12px;
+  text-align:left;
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+<h1>🔥 FF SENSI 100HS 🔥</h1>
+
+<select id="modelo">
+<option>Moto E13</option>
+<option>Samsung A12</option>
+<option>Samsung A23</option>
+<option>Galaxy S23</option>
+<option>Outro Android</option>
+</select>
+
+<select id="tipo">
+<option value="controle">Sensi Baixa (Controle)</option>
+<option value="hibrida">Sensi Média (Híbrida)</option>
+<option value="agressiva">Sensi Alta (Full Capa)</option>
+</select>
+
+<button onclick="gerar()">GERAR SENSI 😈</button>
+
+<div class="result" id="res"></div>
+</div>
+
+<script>
+function gerar(){
+let tipo=document.getElementById("tipo").value;
+let g,p2,p4,red,dpi;
+
+if(tipo=="controle"){
+ g=135; red=130; p2=120; p4=110; dpi=720;
+}
+if(tipo=="hibrida"){
+ g=165; red=160; p2=150; p4=135; dpi=820;
+}
+if(tipo=="agressiva"){
+ g=195; red=190; p2=175; p4=160; dpi=900;
+}
+
+document.getElementById("res").innerHTML=`
+<b>📌 GERAL:</b> ${g}<br>
+<b>🔴 PONTO VERMELHO:</b> ${red}<br>
+<b>🔍 2X:</b> ${p2}<br>
+<b>🔭 4X:</b> ${p4}<br>
+<b>🧠 DPI:</b> ${dpi}<br>
+<b>🎯 FOCO:</b> FULL HS
+`;
+}
+</script>
+</body>
+</html>
